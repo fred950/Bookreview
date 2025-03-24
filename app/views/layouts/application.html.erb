@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Review</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag 'application', media: 'all' %>
+  <%= javascript_include_tag 'application' %>
+</head>
+<body>
+  <header>
+    <nav>
+      <%= link_to 'Home', root_path %> |
+      <%= link_to 'Browse Books', books_path %>
+    </nav>
+  </header>
+
+  <div class="container">
+    <%= yield %>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; <%= Time.now.year %> Book Review App | All rights reserved.</p>
+      <p>
+        <%= link_to 'Privacy Policy', '#' %> | 
+        <%= link_to 'Terms of Service', '#' %>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+

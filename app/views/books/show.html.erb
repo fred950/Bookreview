@@ -1,0 +1,28 @@
+<h1><%= @book.title %></h1>
+<p>Author: <%= @book.author %></p>
+<%= image_tag @book.cover_image if @book.cover_image.attached? %>
+
+<h3>Reviews</h3>
+<%= form_with model: [ @book, @book.reviews.build ], local: true do |form| %>
+  <div>
+    <%= form.label :content %>
+    <%= form.text_area :content %>
+  </div>
+  <div>
+    <%= form.label :rating %>
+    <%= form.number_field :rating, in: 1..5 %>
+  </div>
+  <div>
+    <%= form.submit 'Submit Review' %>
+  </div>
+<% end %>
+
+<h4>All Reviews</h4>
+<ul>
+  <% @reviews.each do |review| %>
+    <li>
+      <%= review.content %> - Rating: <%= review.rating %>
+      <%= link_to 'Delete', book_review_path(@book, review), method: :delete %>
+    </li>
+  <% end %>
+</ul>
